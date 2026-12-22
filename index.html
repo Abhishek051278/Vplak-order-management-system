@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VPLAK - Order Management Dashboard</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark vplak-navbar" aria-label="Primary navigation">
+      <div class="container-fluid px-3 px-lg-4">
+        <a class="navbar-brand vplak-brand" href="#orders">VPLAK</a>
+        <button class="navbar-toggler vplak-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#vplakNav" aria-controls="vplakNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="vplakNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 vplak-nav-list">
+            <li class="nav-item"><a class="nav-link" href="#product">PRODUCT</a></li>
+            <li class="nav-item"><a class="nav-link" href="#brand">BRAND</a></li>
+            <li class="nav-item"><a class="nav-link" href="#category">CATEGORY</a></li>
+            <li class="nav-item"><a class="nav-link" href="#brand-category">BRAND CATEGORY</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#orders">ORDER'S PANEL</a></li>
+            <li class="nav-item"><a class="nav-link" href="#bar-chart">BAR CHART</a></li>
+            <li class="nav-item"><a class="nav-link" href="#buying-guide">BUYING GUIDE</a></li>
+            <li class="nav-item"><a class="nav-link" href="#excel">EXCEL</a></li>
+            <li class="nav-item"><a class="nav-link" href="#seo-text">SEO TEXT</a></li>
+          </ul>
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 vplak-nav-right">
+            <li class="nav-item"><a class="nav-link vplak-logout" href="#logout" id="logoutLink">LOGOUT</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="vplak-main" id="orders">
+    <div class="vplak-wrapper">
+      <h1 class="vplak-heading">SEARCH ORDER</h1>
+
+      <!-- Pill-Shaped Search Section -->
+      <search class="vplak-search-shell">
+        <form id="searchOrderForm" action="#orders" method="GET" novalidate>
+          <fieldset class="vplak-search-fieldset">
+            <legend class="vplak-search-legend">Search Order</legend>
+            <div class="vplak-search-row">
+              <div class="vplak-radio-group" role="radiogroup" aria-label="Search by field">
+                <span class="vplak-by-label" aria-hidden="true">By</span>
+                <label class="vplak-radio-option" for="searchByOrderId">
+                  <input type="radio" id="searchByOrderId" name="searchBy" value="orderId" checked>
+                  <span>OrderId</span>
+                </label>
+                <label class="vplak-radio-option" for="searchByMobile">
+                  <input type="radio" id="searchByMobile" name="searchBy" value="mobile">
+                  <span>Mobile</span>
+                </label>
+                <label class="vplak-radio-option" for="searchByName">
+                  <input type="radio" id="searchByName" name="searchBy" value="name">
+                  <span>Name</span>
+                </label>
+                <label class="vplak-radio-option" for="searchByEmail">
+                  <input type="radio" id="searchByEmail" name="searchBy" value="email">
+                  <span>Email</span>
+                </label>
+              </div>
+
+              <div class="vplak-input-wrap">
+                <label for="searchQuery" class="visually-hidden">Search query</label>
+                <input
+                  type="search"
+                  id="searchQuery"
+                  name="q"
+                  class="vplak-search-input"
+                  placeholder="search..."
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  enterkeyhint="search"
+                >
+              </div>
+
+              <button type="submit" class="vplak-search-btn">SEARCH ORDER</button>
+            </div>
+          </fieldset>
+        </form>
+      </search>
+
+      <!-- Live Search Feedback (announced to screen readers; visible only when filtering) -->
+      <p id="searchStatus" class="vplak-search-status visually-hidden" role="status" aria-live="polite"></p>
+
+      <!-- Order Cards Container -->
+      <section id="ordersList" class="vplak-orders-list" aria-label="Order results"></section>
+    </div>
+  </main>
+
+  <!-- Track Order Modal -->
+  <div class="modal fade" id="trackModal" tabindex="-1" aria-labelledby="trackModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content vplak-modal-content">
+        <div class="modal-header py-2">
+          <h2 class="modal-title fs-6 fw-bold" id="trackModalLabel">Order Tracking</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="trackModalBody"></div>
+        <div class="modal-footer py-2">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Invoice Preview Modal -->
+  <div class="modal fade" id="invoiceModal" tabindex="-1" aria-labelledby="invoiceModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content vplak-modal-content">
+        <div class="modal-header py-2">
+          <h2 class="modal-title fs-6 fw-bold" id="invoiceModalLabel">Tax Invoice</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="invoiceModalBody"></div>
+        <div class="modal-footer py-2">
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="printInvoiceBtn">
+            <i class="bi bi-printer me-1" aria-hidden="true"></i>Print Invoice
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <!-- Application Script -->
+  <script src="js/script.js"></script>
+</body>
+</html>
